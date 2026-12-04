@@ -1,5 +1,6 @@
 # Publishes app.py to GitHub Pages every time a change is pushed to the repository.
 # GitHub runs these steps on its own servers, so no terminal is needed.
+
 name: Deploy app to GitHub Pages
 
 on:
@@ -19,6 +20,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Check out the repository
         uses: actions/checkout@v4
@@ -35,7 +37,9 @@ jobs:
         run: |
           marimo export html-wasm app.py -o _site --mode run
           mkdir -p _site/public
-          cp -rn public/. _site/public/
+          if [ -d public ]; then
+            cp -rn public/. _site/public/
+          fi
           touch _site/.nojekyll
 
       - name: Upload the site
@@ -46,9 +50,15 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+
+    permissions:
+      pages: write
+      id-token: write
+
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
