@@ -6,7 +6,7 @@
 ## Links
 
 - **Interactive app:** https://valentika.github.io/CAI5735-Final-Project-Fall-2026/
-- **Video walkthrough:** [PASTE_YOUTUBE_LINK_HERE](https://youtu.be/Q1WNan5bFBs)
+- **Video walkthrough:** (https://youtu.be/Q1WNan5bFBs)
 - **Repository:** https://github.com/Valentika/CAI5735-Final-Project-Fall-2026
 
 ## Research question
