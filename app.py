@@ -43,7 +43,14 @@ def _():
 @app.cell(hide_code=True)
 def _(mo, pd):
     # Load the course dataset and prepare it exactly as in the analysis notebook.
-    raw = pd.read_csv(str(mo.notebook_location() / "public" / "framingham.csv"))
+    _path = str(mo.notebook_location() / "public" / "framingham.csv")
+    if _path.startswith("http"):
+        # On GitHub Pages the browser already unzips the file, so read it as plain text
+        # instead of letting pandas try to unzip it a second time.
+        from pyodide.http import open_url
+        raw = pd.read_csv(open_url(_path))
+    else:
+        raw = pd.read_csv(_path)
 
     PREDICTORS = ["age", "male", "sysBP", "totChol", "glucose", "cigsPerDay", "BMI"]
     RESPONSE = "TenYearCHD"
