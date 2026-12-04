@@ -5,7 +5,9 @@ name: Deploy app to GitHub Pages
 
 on:
   push:
-    branches: [main, master]
+    branches:
+      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -30,16 +32,20 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install marimo
-        run: pip install marimo
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install marimo uv
 
       - name: Export the app to WebAssembly HTML
         run: |
           marimo export html-wasm app.py -o _site --mode run
           mkdir -p _site/public
+
           if [ -d public ]; then
             cp -rn public/. _site/public/
           fi
+
           touch _site/.nojekyll
 
       - name: Upload the site
